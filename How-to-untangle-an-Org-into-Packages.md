@@ -1,9 +1,5 @@
 # How to untangle an Org into Packages
 
-
-## Purpose of Document:
-To aid further internal discussion this is a demonstration of the dependency API and some sample CLIs using the Dreamhouse application to illustrate how to decompose metadata into multiple DX unlocked packages. This is related to the Untangling the Org Project efforts and is seen as input into our next steps on that project.
-
 ## Pre-Setup:
 To run this demo, you will need to start with a brand new Developer Edition org and deploy Dreamhouse. The Dreamhouse package is on my “Dreamhouse Org” org in this example. Check Appendix A below for instructions on how to do this.
 
