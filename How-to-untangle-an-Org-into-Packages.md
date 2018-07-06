@@ -22,11 +22,13 @@ Zooming in on the graph, we can pick out the Mortgage Calculator and all it's de
 
     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -i "AuraDefinitionBundle:MortgageCalculator"
 
+![MCBasic](https://github.com/afawcett/dependencies-cli/blob/master/img/MCBasic2.png)
 
 To view SmartHome and it's immediate dependents and dependencies, use the same technique
 
     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -i "AuraDefinitionBundle:SmartHome"
 
+![SHBasic](https://github.com/afawcett/dependencies-cli/blob/master/img/SHBasic.png)
 
 ### Step 3: View everything that package depends on
  The -a flag builds a dependency tree on the initial package that Step 2 outputted.
@@ -35,6 +37,7 @@ To view MortgageCalculator and all of it's dependencies:
 
     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -i "AuraDefinitionBundle:MortgageCalculator"
 
+![MCAllDependencies](https://github.com/afawcett/dependencies-cli/blob/master/img/MCAllDependencies.png)
 
  To view SmartHome and all of it's dependencies:
 
@@ -53,8 +56,11 @@ First, go to your root directory and create a new folder to put all of your code
 
      sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -d "SmartHome" -i "AuraDefinitionBundle:SmartHome"
 
+![Folders](https://github.com/afawcett/dependencies-cli/blob/master/img/MCSHfolders.png)
 
 Package.xml should follow this format:
+
+![PackagXmls](https://github.com/afawcett/dependencies-cli/blob/master/img/Packagexml.png)
 
 ### Step 5: Merge the two package.xml's to create a base package.xml*
 Use the intersection of these two package.xmls to create a base package.xml that contains the common objects in both. In actual use, you can merge as many package.xmls as you want. This outputs the resulting package.xml to the console, so to wrap it in it's own file, use tee (Mac and Linux).
@@ -216,6 +222,8 @@ Save and close the json file.
      sfdx force:package:install --package 04... -w 5 -u DreamhouseOrg
 
 Now, open your org, go to Setup and type Installed Packages in the Search and open it. Check to see if Mortgage CalculatorSmartHomeBase, MortgageCalculator, and SmartHome are in there.
+
+![InstalledPacks](https://github.com/afawcett/dependencies-cli/blob/master/img/InstalledPackages.png)
 
  If it is, Congrats! You made dependent packages in your org!
 
