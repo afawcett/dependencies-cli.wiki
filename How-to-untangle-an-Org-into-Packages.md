@@ -2,7 +2,7 @@
 
 
 ## Purpose of Document:
-To aid further internal discussion this is a demonstration of the dependency API and some sample CLIs using the Dreamhouse application to illustrate how to decompose metadata into multiple DX unlocked packages. This is related to the Untangling the Org Project (https://salesforce.quip.com/46XaAzIZ8KRa) efforts and is seen as input into our next steps on that project.
+To aid further internal discussion this is a demonstration of the dependency API and some sample CLIs using the Dreamhouse application to illustrate how to decompose metadata into multiple DX unlocked packages. This is related to the Untangling the Org Project efforts and is seen as input into our next steps on that project.
 
 ## Pre-Setup:
 To run this demo, you will need to start with a brand new Developer Edition org and deploy Dreamhouse. The Dreamhouse package is on my “Dreamhouse Org” org in this example. Check Appendix A below for instructions on how to do this.
@@ -14,7 +14,8 @@ To run this demo, you will need to start with a brand new Developer Edition org 
     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg
 
 You will find the entire Dreamhouse package and all it's relationships shown (the command itself will only output to the command line a .dot file that has the relationships shown. To view this image as shown, you need .dot file visualizer; we recommend GraphViz. Also, you will need to send the command line output to a dot file; on Mac and Linux, attach a '| tee graph.dot' to your command)
-Image of Complete Org DreamHouse Org (https://drive.google.com/file/d/1JEyvO5vGfGsDOj3UG28E5dVHCcfOSNNS/view?usp=sharing)
+
+Image of Complete Org DreamHouse Org ([Dreamhouse Org](https://drive.google.com/file/d/1JEyvO5vGfGsDOj3UG28E5dVHCcfOSNNS/view?usp=sharing))
 
 
 ### Step 2: Pick packages in your org to separate out
@@ -77,7 +78,7 @@ Use mdapi retrieve with the created package.xml to get just the components for t
 
      sfdx force:mdapi:retrieve -k ../dreamhouseManifests/BasePackage/package.xml -r . -u DreamhouseOrg
 
-### Step 7: Convert these components into your dx project
+### Step 8: Convert these components into your dx project
 
 Unzip the contents you retrieved and then use mdapi convert to convert it to your dx project
 
@@ -86,7 +87,7 @@ Unzip the contents you retrieved and then use mdapi convert to convert it to you
      rm -rf unpackaged
      rm unpackaged.zip
 
-### Step 8: Create a package with your dx project
+### Step 9: Create a package with your dx project
 
 Use package:create to create a new package
 
@@ -94,23 +95,23 @@ Use package:create to create a new package
 
 The outputted statement will confirm that you have created a package and give you a package id 
 
-### Step 9: Create a version for your package 
+### Step 10: Create a version for your package 
 Use package:version:create
 
      sfdx force:package:version:create -p "DreamhouseBase" -x -w 10
 
-### Step 10: Install package and go to Installed packages on your org to confirm*
+### Step 11: Install package and go to Installed packages on your org to confirm*
 You must first promote your package to release and then install it into your org. Use your package version id outputted from the last command (04t ...) in these commands.
 
      sfdx force:package:version:promote --package 04...
      sfdx force:package:install --package 04... -w 5 -u "Dreamhouse Org"
 
 
-### Step 11: Create package manifests for MortgageCalculator and SmartHome with everything that is not in the base package*
+### Step 12: Create package manifests for MortgageCalculator and SmartHome with everything that is not in the base package*
 
 Go back to the dreamhouseManifests folder
 
-cd ~/dreamhouseManifests
+    cd ~/dreamhouseManifests
 
 
 Using the -x flag for andyinthecloud:dependencies:report, you can exclude all objects in a given package.xml from the resulting package.xml. In this case, we want to exclude everything from our base package.xml that we created earlier
@@ -119,7 +120,7 @@ Using the -x flag for andyinthecloud:dependencies:report, you can exclude all ob
 
      sfdx andyinthecloud:dependencies:report -u "Dreamhouse Org" -a -d "SmartHomeWithoutBase" -x "BasePackage/package.xml" -i "AuraDefinitionBundle:SmartHome"
 
-### Step 12: Create two other projects 
+### Step 13: Create two other projects 
 Go to your root directory again and create two new projects, retrieving the contents from your created package.xmls, converting them into a dx project. Then create packages for each project (Steps 5-8 again)
 
 For MortgageCalculator:
@@ -148,7 +149,7 @@ For SmartHome:
     sfdx force:package:create -n "SmartHome" -t Unlocked -r force-app
 
 
-### Step 13: For each project, add the base package as a dependency
+### Step 14: For each project, add the base package as a dependency
 
 Open up your sfdx-project.json in each project. It should look something like this:
 
@@ -207,7 +208,7 @@ The full json file will look like this:
 Save and close the json file.
 
 
-### Step 14: Create a package version for these two projects, promote, and release them*
+### Step 15: Create a package version for these two projects, promote, and release them*
 
 
      sfdx force:package:version:create -p "MortgageCalculator" -x -w 10
