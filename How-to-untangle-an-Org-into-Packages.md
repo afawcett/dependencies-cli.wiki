@@ -46,15 +46,15 @@ To view MortgageCalculator and all of it's dependencies:
 
 
 ### Step 4: Output these packages to separate package.xmls 
-First, go to your root directory and create a new folder to put all of your code inside. The -d flag allows you to specify a folder in which to create a package.xml 
+First, go to your root directory and create a new folder to put all of your code inside. The -m flag will create a manifest and the -d flag determines where to output it.
 
      cd ~
      mkdir dreamhouseManifests
      cd dreamhouseManifests
 
-     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -d "MortgageCalculator" -i "AuraDefinitionBundle:MortgageCalculator"
+     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -m -d "MortgageCalculator" -i "AuraDefinitionBundle:MortgageCalculator"
 
-     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -d "SmartHome" -i "AuraDefinitionBundle:SmartHome"
+     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -m -d "SmartHome" -i "AuraDefinitionBundle:SmartHome"
 
 ![Folders](https://github.com/afawcett/dependencies-cli/blob/master/img/MCSHfolders.png)
 
@@ -93,20 +93,20 @@ Unzip the contents you retrieved and then use mdapi convert to convert it to you
 
 Use package:create to create a new package
 
-     sfdx force:package:create -n "DreamhouseBase" -t Unlocked -r force-app
+     sfdx force:package:create -n "DreamhouseBase" -t Unlocked -r force-app -v DreamhouseOrg
 
 The outputted statement will confirm that you have created a package and give you a package id 
 
 ### Step 10: Create a version for your package 
 Use package:version:create
 
-     sfdx force:package:version:create -p "DreamhouseBase" -x -w 10
+     sfdx force:package:version:create -p "DreamhouseBase" -x -w 10 -v DreamhouseOrg
 
 ### Step 11: Install package and go to Installed packages on your org to confirm*
 You must first promote your package to release and then install it into your org. Use your package version id outputted from the last command (04t ...) in these commands.
 
      sfdx force:package:version:promote --package 04...
-     sfdx force:package:install --package 04... -w 5 -u "Dreamhouse Org"
+     sfdx force:package:install --package 04... -w 5 -u DreamhouseOrg
 
 
 ### Step 12: Create package manifests for MortgageCalculator and SmartHome with everything that is not in the base package*
@@ -118,9 +118,9 @@ Go back to the dreamhouseManifests folder
 
 Using the -x flag for andyinthecloud:dependencies:report, you can exclude all objects in a given package.xml from the resulting package.xml. In this case, we want to exclude everything from our base package.xml that we created earlier
 
-     sfdx andyinthecloud:dependencies:report -u "Dreamhouse Org" -a -d "MortgageCalculatorWithoutBase" -x "BasePackage/package.xml" -i "AuraDefinitionBundle:MortgageCalculator"
+     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -m -d "MortgageCalculatorWithoutBase" -x "BasePackage/package.xml" -i "AuraDefinitionBundle:MortgageCalculator"
 
-     sfdx andyinthecloud:dependencies:report -u "Dreamhouse Org" -a -d "SmartHomeWithoutBase" -x "BasePackage/package.xml" -i "AuraDefinitionBundle:SmartHome"
+     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -m -d "SmartHomeWithoutBase" -x "BasePackage/package.xml" -i "AuraDefinitionBundle:SmartHome"
 
 ### Step 13: Create two other projects 
 Go to your root directory again and create two new projects, retrieving the contents from your created package.xmls, converting them into a dx project. Then create packages for each project (Steps 5-8 again)
@@ -136,19 +136,19 @@ For MortgageCalculator:
     sfdx force:mdapi:convert -d force-app -r unpackaged
     rm -rf unpackaged 
     rm unpackaged.zip
-    sfdx force:package:create -n "MortgageCalculator" -t Unlocked -r force-app
+    sfdx force:package:create -n "MortgageCalculator" -t Unlocked -r force-app -v DreamhouseOrg
 
 For SmartHome:
 
     cd ~
     sfdx force:project:create -n "SmartHomePackage"
     cd SmartHomePackage
-    sfdx force:mdapi:retrieve -k ../dreamhouseManifests/SmartHomeWithoutBase/package.xml -r . -u DevHub
+    sfdx force:mdapi:retrieve -k ../dreamhouseManifests/SmartHomeWithoutBase/package.xml -r . -u DreamhouseOrg
     unzip unpackaged.zip
     sfdx force:mdapi:convert -d force-app -r unpackaged
     rm -rf unpackaged
     rm unpackaged.zip
-    sfdx force:package:create -n "SmartHome" -t Unlocked -r force-app
+    sfdx force:package:create -n "SmartHome" -t Unlocked -r force-app -v DreamhouseOrg
 
 
 ### Step 14: For each project, add the base package as a dependency
@@ -177,7 +177,7 @@ Now, add the following underneath versionNumber:
 
     "dependencies" : [
         {
-            "package": (04tf .. the package version id of the base package)
+            "package": "(04tf .. the package version id of the base package)"
         }
     ]
 
@@ -193,7 +193,7 @@ The full json file will look like this:
                 "versionNumber": "0.1.0.NEXT",
                 "dependencies" : [
                     {
-                        "package": (04tf .. the package version id of the base package)
+                        "package": "(04tf .. the package version id of the base package)"
                     }
                 ]
             }
