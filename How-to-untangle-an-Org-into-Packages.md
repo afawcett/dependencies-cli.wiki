@@ -11,7 +11,7 @@ To run this demo, you will need to start with a brand new Developer Edition org 
 
 You will find the entire Dreamhouse package and all it's relationships shown (the command itself will only output to the command line a .dot file that has the relationships shown. To view this image as shown, you need .dot file visualizer; we recommend GraphViz. Also, you will need to send the command line output to a dot file; on Mac and Linux, attach a '| tee graph.dot' to your command)
 
-Image of Complete Org DreamHouse Org ([Dreamhouse Org](https://drive.google.com/file/d/1JEyvO5vGfGsDOj3UG28E5dVHCcfOSNNS/view?usp=sharing))
+Image of Complete Org DreamHouse Org ([Dreamhouse Org](https://github.com/afawcett/dependencies-cli/blob/master/img/FullDreamhouseOrg.png))
 
 
 ### Step 2: Pick packages in your org to separate out
