@@ -130,8 +130,7 @@ For MortgageCalculator:
     cd ~
     sfdx force:project:create -n "MortgageCalculatorPackage"
     cd MortgageCalculatorPackage
-    sfdx force:mdapi:retrieve -k ../dreamhouseManifests/MortgageCalculatorWithoutBase/package.xml -r . -u 
-    DreamhouseOrg
+    sfdx force:mdapi:retrieve -k ../dreamhouseManifests/MortgageCalculatorWithoutBase/package.xml -r . -u DreamhouseOrg
     unzip unpackaged.zip 
     sfdx force:mdapi:convert -d force-app -r unpackaged
     rm -rf unpackaged 
