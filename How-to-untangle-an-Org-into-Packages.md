@@ -247,7 +247,7 @@ Go to your terminal again
 
 ### Step 3: Convert the folder to mdapi format and deploy
 
-mkdir mdapioutput
+     mkdir mdapioutput
      sfdx force:source:convert -d mdapioutput -n DreamHouse
      sfdx force:mdapi:deploy -d mdapioutput -u DreamhouseOrg -w 100
 
