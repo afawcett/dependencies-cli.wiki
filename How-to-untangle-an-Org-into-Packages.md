@@ -14,7 +14,7 @@ You will find the entire Dreamhouse package and all it's relationships shown (th
 Image of Complete Org DreamHouse Org ([Dreamhouse Org](https://github.com/afawcett/dependencies-cli/blob/master/img/FullDreamhouseOrg.png))
 
 
-### Step 2: Pick packages in your org to separate out
+### Step 2: Pick components in your org to separate out
 
 Zooming in on the graph, we can pick out the Mortgage Calculator and all it's dependencies. In this example, we'll use two packages, MortgageCalculator and SmartHome.
 
@@ -30,7 +30,7 @@ To view SmartHome and it's immediate dependents and dependencies, use the same t
 
 ![SHBasic](https://github.com/afawcett/dependencies-cli/blob/master/img/SHBasic.png)
 
-### Step 3: View everything that package depends on
+### Step 3: View everything that componnent depends on
  The -a flag builds a dependency tree on the initial package that Step 2 outputted.
 
 To view MortgageCalculator and all of it's dependencies:
@@ -45,7 +45,7 @@ To view MortgageCalculator and all of it's dependencies:
     sfdx andyinthecloud:dependencies:report -u DreamhouseOrg -a -i "AuraDefinitionBundle:SmartHome"
 
 
-### Step 4: Output these packages to separate package.xmls 
+### Step 4: Output these components to separate package.xmls 
 First, go to your root directory and create a new folder to put all of your code inside. The -m flag will create a manifest and the -d flag determines where to output it.
 
      cd ~
